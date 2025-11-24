@@ -1,71 +1,100 @@
-<h1>Build a local RAG with Ollama</h1>
+# Advanced OpenAI RAG Chatbot
 
-<h2>Watch the full tutorial on my YouTube Channel</h2>
-<div>
+A Retrieval-Augmented Generation (RAG) chatbot using OpenAI, ChromaDB, and LangChain. This project features an intelligent agent with RAG capabilities, calculator tools, and time awareness.
 
-<a href="https://youtu.be/c5jHhMXmXyo">
-    <img src="thumbnail_small.png" alt="Thomas Janssen Youtube" width="200"/>
-</a>
-</div>
+## Features
 
-<h2>Prerequisites</h2>
-<ul>
-  <li>Python 3.11+</li>
-</ul>
+- **Cost-Effective Models**: Uses GPT-3.5 Turbo and text-embedding-3-small
+- **RAG (Retrieval-Augmented Generation)**: Query your own documents
+- **Advanced Tools**: Calculator and time awareness
+- **Modern UI**: Built with Streamlit
 
-<h2>Installation</h2>
-<h3>1. Clone the repository:</h3>
+## Prerequisites
 
-```
-git clone https://github.com/ThomasJanssen-tech/Local-RAG-with-Ollama
-cd Local-RAG-With-Ollama
-```
+- Python 3.11+
+- OpenAI API key
+- BrightData account (optional, for scraping new data)
 
-<h3>2. Create a virtual environment</h3>
+## Installation
 
-```
-python -m venv venv
-```
+1.  **Create a virtual environment:**
 
-<h3>3. Activate the virtual environment</h3>
+    ```bash
+    python -m venv venv
+    ```
 
-```
-venv\Scripts\Activate
-(or on Mac): source venv/bin/activate
-```
+2.  **Activate the virtual environment:**
 
-<h3>4. Install libraries</h3>
+    -   Windows:
+        ```bash
+        venv\Scripts\Activate
+        ```
+    -   Mac/Linux:
+        ```bash
+        source venv/bin/activate
+        ```
 
-```
-pip install -r requirements.txt
-```
+3.  **Install dependencies:**
 
-<h3>5. Add Bright Data API Key</h3>
-<ul>
-<li>Get your $15 Bright Data credits: https://brdta.com/tomstechacademy</li>
-<li>Rename the .env.example file to .env</li>
-<li>Add your Bright Data API key</li>
-<li><i>If you want to use ChatGPT or Anthropic models, add an API key (not required for Ollama)</i></li>
-</ul>
+    ```bash
+    pip install -r requirements.txt
+    ```
 
-<h2>Executing the scripts</h2>
+4.  **Configuration:**
 
-- Open a terminal in VS Code
+    -   Rename `.env.example` to `.env`.
+    -   Add your OpenAI API key: `OPENAI_API_KEY=your_key_here`
+    -   (Optional) Add BrightData API key if you want to scrape new data.
 
-- Execute the following command:
+## Usage
 
-```
-python run 1_scraping_wikipedia.py
-python run 2_chunking_embedding_ingestion.py
-streamlit run 3_chatbot.py
+### 1. Scrape Data (Optional)
+
+If you want to scrape new data based on keywords defined in `keywords.xlsx`:
+
+```bash
+python scrape_data.py
 ```
 
-<h2>Further reading</h2>
-<ul>
-<li>https://www.ibm.com/think/topics/vector-embedding</li>
-<li>https://ollama.com/blog/embedding-models</li>
-<li>https://python.langchain.com/docs/integrations/vectorstores/chroma/</li>
-<li>https://python.langchain.com/docs/integrations/text_embedding/ollama/</li>
-<li>https://ollama.com/library/mxbai-embed-large</li>
-<li>https://ollama.com/library/qwen3</li>
-</ul>
+### 2. Ingest Data
+
+Chunk the scraped data, create embeddings, and store them in the local Chroma vector database:
+
+```bash
+python ingest_data.py
+```
+
+### 3. Run Chatbot
+
+Launch the Streamlit chatbot interface:
+
+```bash
+python -m streamlit run chatbot.py
+```
+
+Or simply:
+
+```bash
+streamlit run chatbot.py
+```
+
+## Project Structure
+
+- `scrape_data.py` - Web scraping script using BrightData
+- `ingest_data.py` - Data processing and embedding creation
+- `chatbot.py` - Streamlit chatbot application
+- `keywords.xlsx` - Keywords for web scraping
+- `datasets/` - Scraped data storage
+- `chroma_db/` - Vector database storage
+
+## Models Used
+
+- **Chat Model**: GPT-3.5 Turbo (cost-effective, fast responses)
+- **Embeddings**: text-embedding-3-small (cost-effective, high quality)
+
+## Resources
+
+- [LangChain Documentation](https://python.langchain.com/docs/get_started/introduction)
+- [OpenAI API](https://platform.openai.com/docs/introduction)
+- [ChromaDB](https://docs.trychroma.com/)
+- [Streamlit](https://docs.streamlit.io/)
